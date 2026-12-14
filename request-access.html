@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Request access · SiM Literature Dashboard</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/gate.css">
+<style>
+.wrap{max-width:1080px;margin:0 auto;padding:44px 24px 70px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.top .mark{color:var(--gold)}
+h1{font-family:Georgia,serif;font-weight:400;font-size:36px;line-height:1.15;margin:14px 0 10px}
+.intro{color:var(--muted);max-width:44em;margin:0 0 30px}
+.steps{list-style:none;counter-reset:s;margin:0 0 30px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 20px 18px}
+.steps li:before{content:counter(s);display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border-radius:50%;background:var(--primary);color:#fff;font-family:Georgia,serif;margin-bottom:10px}
+.steps b{display:block;font-family:Georgia,serif;font-weight:400;font-size:19px;margin-bottom:4px}
+.steps span{font-size:14.5px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:22px;align-items:start}
+.formbox{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.formbox iframe{display:block;width:100%;height:1500px;border:0}
+.formbox .fallback{padding:26px}
+aside.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+aside h2{font-family:Georgia,serif;font-weight:400;font-size:20px;margin:0 0 10px}
+aside ul{margin:0 0 6px;padding-left:18px;font-size:14px;color:#3d4660}
+aside li{margin-bottom:8px}
+aside .btn{margin-top:16px}
+@media(max-width:860px){.steps,.grid{grid-template-columns:1fr}h1{font-size:29px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="mark">Spirituality in Management</div>
+    <a href="index.html">Already have a code? Enter it here</a>
+  </div>
+  <h1>Request your access code</h1>
+  <p class="intro">The SiM Literature Dashboard is shared privately with scholars and practitioners for non-commercial use. Access is personal: each person receives their own code by email.</p>
+
+  <ol class="steps">
+    <li><b>Fill in the form</b><span>Give your full name, email address and current affiliation, and accept the terms of private use.</span></li>
+    <li><b>We check your details</b><span>Your name and affiliation are checked against public scholarly records. If they cannot be confirmed automatically, your request is reviewed by hand.</span></li>
+    <li><b>Receive your code</b><span>Your personal six-character code arrives by email. Enter it on the <a href="index.html">access page</a> to open the dashboard.</span></li>
+  </ol>
+
+  <div class="grid">
+    <div class="formbox" id="formbox">
+      <div class="fallback">Loading the request form…</div>
+    </div>
+    <aside class="card">
+      <h2>Terms of private use</h2>
+      <ul>
+        <li>The dashboard is for <b>private, non-commercial</b> scholarly use only.</li>
+        <li>Your access code is <b>personal</b>. Do not share, publish or transfer it.</li>
+        <li>Do not copy, scrape, redistribute or republish the content or data without written permission.</li>
+        <li>Publications referenced remain the copyright of their authors and publishers.</li>
+        <li>Content is provided <b>as is</b>, without warranty of accuracy or completeness, and is not professional advice.</li>
+        <li>Access may be withdrawn at any time. Your details are used only to verify and administer access.</li>
+      </ul>
+      <a class="btn ghost" id="open-form" href="#" target="_blank" rel="noopener">Open the form in a new tab</a>
+      <a class="btn" href="index.html">I have my code</a>
+    </aside>
+  </div>
+</div>
+<script src="assets/config.js"></script>
+<script>
+(function(){
+  var url = (window.SIM_CONFIG && window.SIM_CONFIG.formUrl) || '';
+  var box = document.getElementById('formbox'), link = document.getElementById('open-form');
+  if(!/^https:\/\/(docs\.google\.com\/forms|forms\.gle)\//.test(url)){
+    box.innerHTML = '<div class="fallback">The request form is not available right now. Please try again later.</div>';
+    link.style.display = 'none'; return;
+  }
+  link.href = url;
+  if(url.indexOf('docs.google.com/forms') !== -1){
+    var f = document.createElement('iframe');
+    f.title = 'Access request form';
+    f.src = url.split('?')[0] + '?embedded=true';
+    box.innerHTML = ''; box.appendChild(f);
+  } else {
+    box.innerHTML = '<div class="fallback"><a class="btn" target="_blank" rel="noopener" href="'+url+'">Open the request form</a></div>';
+  }
+})();
+</script>
+</body>
+</html>
